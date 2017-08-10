@@ -93,3 +93,44 @@ The payload of the message is a yaml encoded dictionary with the following field
 * `timestamp`: the time when the response was sent
 
 # Southbound API
+
+To operate correctly, the MANO Framework requires an interface with a VIM abstractor, in the case of SONATA implemented in the Infrastructure Adaptor (son-sp-infrabstract). The MANO Framework sends on the following topics:
+
+`infrastructure.function.deploy`: [To deploy a VNF](Usage#Southbound-API#To-deploy-a-VNF)
+`infrastructure.service.remove`: [To remove a service]
+`infrastructure.management.compute.list`: [To request topology information]
+`infrastructure.service.prepare`: [To announce a new service]
+`infrastructure.service.chain.configure`: [To chain VNFs in a service]
+`infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service]
+`infrastructure.service.wan.configure`: [To configure the WAN for a service]
+`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service]
+
+## To deploy a VNF
+
+### Request
+
+To deploy a VNF, the MANO Framework will send a message on the `infrastructure.function.deploy` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response, in this case `infrastructure.function.deploy`
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `vnfd` : a dictionary with the descriptor of the VNF that needs to be deployed. This dictionary is to be extended with the `instance_uuid` field that indicate the instance id of the VNF
+* `vim_uuid`: The uuid of the VIM on which the VNF needs to be deployed
+* `service_intance_uuid`: The instance uuid of the service of which the VNF is part
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful deployment
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+* `vnfr`: a dictionary with configuration information of the deployed VNF
+
