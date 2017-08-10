@@ -103,7 +103,7 @@ To operate correctly, the MANO Framework requires an interface with a VIM abstra
 `infrastructure.service.chain.configure`: [To chain VNFs in a service](Usage#to-chain-vnfs)  
 `infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service](Usage#to-unchain-vnfs)  
 `infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#to-configure-the-wan)  
-`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#to-unconfigure-the-wan)  
+`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#to-deconfigure-the-wan)  
 
 ## To deploy a VNF
 
