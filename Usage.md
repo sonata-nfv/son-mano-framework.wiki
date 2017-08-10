@@ -1,6 +1,6 @@
 To use the MANO Framework, first follow [Building and Deploying the MANO Framework](Building-and-deploying-the-MANO-framework) to set it up.
 
-Next, the MANO Framework has the following [northbound](Usage#Northbound-API) and [southbound](Southbound-API) API's.
+Next, the MANO Framework provides/requires the following [northbound](Usage#Northbound-API) and [southbound](Southbound-API) API's.
 
 # Northbound API
 
