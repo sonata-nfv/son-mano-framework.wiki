@@ -1,4 +1,4 @@
-This is the repository of SONATA's son-mano-framework.
+This is the repository of SONATA's MANO Framework.
 
 SONATA's MANO framework is the core of SONATA's service platform and builds a flexible orchestration system. It consists of a set of loosely coupled components (micro services) that use a message broker to communicate. These components are called MANO plugins and can easily be replaced to customize the orchestration functionalities of the platform.
 
