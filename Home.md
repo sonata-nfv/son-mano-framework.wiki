@@ -4,3 +4,5 @@ SONATA's MANO framework is the core of SONATA's service platform and builds a fl
 
 # Documentation
 [Introduction](Introduction)  
+[Building and Deploying the MANO Framework](Building-and-deploying-the-MANO-framework)
+[Service Lifecycle Management](Service-Lifecycle-Management)
