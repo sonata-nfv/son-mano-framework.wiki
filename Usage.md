@@ -105,9 +105,9 @@ To operate correctly the MANO Framework requires an interface with a VIM abstrac
 `infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#to-configure-the-wan)  
 `infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#to-deconfigure-the-wan)  
 
-The MANO Framework will try to store and update records for the services and VNFs it deploys. The MANO Framework expects that a [REST API](service-and-function-record-rest-api) is provided to do so.
+The MANO Framework will try to store and update records for the services and VNFs it deploys. The MANO Framework expects that a [REST API](Usage#service-and-function-record-rest-api) is provided to do so.
 
-The MANO Framework will instruct a Monitoring Manager to start monitoring a deployed VNF through a [REST API](monitoring-rest-api).
+The MANO Framework will instruct a Monitoring Manager to start monitoring a deployed VNF through a [REST API](Usage#monitoring-rest-api).
 
 ## To deploy a VNF
 
