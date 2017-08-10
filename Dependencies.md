@@ -1,4 +1,11 @@
-The SONATA MANO-framework plugins have the following dependencies;
+The SONATA MANO Framework requires the following environment:
+
+* Python 3.4
+* [Docker](https://www.docker.com) >= 1.10 (Apache 2.0)
+* [RabbitMQ](https://www.rabbitmq.com) >= 3.5 (Mozilla Public License)
+* [MongoDB](https://www.mongodb.com/community) >= 3.2 (AGPLv3)
+
+The SONATA MANO Framework plugins have the following dependencies:
 
 * [amqpstorm](https://pypi.python.org/pypi/AMQPStorm) >= 1.4 (MIT)
 * [argparse](https://pypi.python.org/pypi/argparse) >= 1.4.0 (Python software foundation License)
