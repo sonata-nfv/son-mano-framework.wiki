@@ -11,6 +11,6 @@ SONATA's MANO framework is the core of SONATA's service platform and builds a fl
 [Specific Management Registry](Specific-Management-Registry)  
 [Placement Plugin](Placement-Plugin)   
 [Placement Executive](Placement-Executive)  
-[Service and Function Specific Managers](Service-and-Function-Specific-Managers) 
+[Service and Function Specific Managers](Service-and-Function-Specific-Managers)   
 [Dependencies](Dependencies)  
   
