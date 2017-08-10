@@ -326,7 +326,7 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 ## Service and function record REST API
 
-The MANO Framework tries to store and update service and function records through a REST API. The url for these REST APIs are provided to the Service Lifecycle Manager and Function Lifecycle Manager through the ENV parameters `url_nsr_repository` and `url_vnfr_repository` when they get deployed. When a new service or function is instantiated, the MANO Framework generates a record for it in accordance with [son-schema](https://github.com/sonata-nfv/son-schema). The MANO Framework then `POSTS` this record on the provided url. To update a record, the MANO Framework adapts the record and `PUT` it on the following url `<provided_url>/<record_uuid>`.
+The MANO Framework tries to store and update service and function records through a REST API. The url for these REST APIs are provided to the Service Lifecycle Manager and Function Lifecycle Manager through the ENV parameters `url_nsr_repository` and `url_vnfr_repository` when they get deployed. When a new service or function is instantiated, the MANO Framework generates a record for it in accordance with [son-schema](https://github.com/sonata-nfv/son-schema). The MANO Framework then `POSTS` this record on the provided url. To update a record, the MANO Framework adapts the record and `PUT` it on the following url `<provided_url>/<record_uuid>`. The MANO Framework `GET` a list of all the records on `<provided_url>` and a specific record on `<provided_url>/<record_uuid>`.
 
 ## Monitoring REST API
 
