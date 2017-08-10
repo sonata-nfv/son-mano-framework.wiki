@@ -2,6 +2,8 @@ The Service Lifecycle Manager (SLM) is the central MANO Framework plugin. It orc
 
 The SLM uses the SONATA message broker to communicate with other MANO plugins and SP compoments. The payloads of all these messages are YAML files.
 
+The workflows described in [User Exposed workflows](Service-Lifecycle-Management#user-exposed-workflows) can be customised by the developer of the service, as described in [Customised workflows](Service-Lifecycle-Management#custom-workflows). This is done through the use of Service and Function Specific Managers. These Managers can even create completely new workflows that the SLM will execute.
+
 # User exposed workflows
 
 Two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service) and [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service)
