@@ -330,4 +330,4 @@ The MANO Framework tries to store and update service and function records throug
 
 ## Monitoring REST API
 
-If monitoring instructions are included in the descriptor of a VNF, the MANO Framework will try to instruct a Monitoring Manager to start monitoring the VNF once it is deployed. The MANO Framework does this by generating a message and `POST` it on the url provided to the service Lifecycle Manager during deployment as ENV parameter `url_monitoring_server` 
+If monitoring instructions are included in the descriptor of a VNF, the MANO Framework will try to instruct a Monitoring Manager to start monitoring the VNF once it is deployed. The MANO Framework does this by generating a message and `POST` it on the url provided to the service Lifecycle Manager during deployment as ENV parameter `url_monitoring_server`. To stop monitoring a service, the MANO Framework will `DELETE` on `<provided_url>/<service_uuid>`.
