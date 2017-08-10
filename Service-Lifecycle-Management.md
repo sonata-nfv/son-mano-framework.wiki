@@ -4,11 +4,11 @@ The SLM uses the SONATA message broker to communicate with other MANO plugins an
 
 # User exposed workflows
 
-The following two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper.
+Two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service) and [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service)
 
 ## Instantiate a new service
 
-The Gatekeeper makes a new service instantiation request by sending a message on the SONATA message broker. This message is being sent on the `serivce.instances.create` topic. When the SLM receives a message on this topic, it performs the following tasks.
+The Gatekeeper makes a new service instantiation request by sending a message on the SONATA message broker. This message is being sent on the `serivce.instances.create` topic. When the SLM receives a message on this topic, it performs the following tasks. The API for this interaction can be found [here](Usage#instantiate-a-new-service).
 
 ### Validate the request
 
@@ -16,17 +16,58 @@ The SLM will check whether the format of the request is correct. The request sho
 
 ### Inform the GK of validation
 
-The SLM will inform the GK whether the validation was successful or not. This is done by sending a message on the `service.instances.create` topic with the same `correlation_id` as the received message. The payload of the message will indicate whether the SLM continues or aborts the instantiation with a 'status' field of 'INSTANTIATING' or 'ERROR'.
+The SLM will inform the GK whether the validation was successful or not. This is done by sending a message on the `service.instances.create` topic as described [here](Usage#instantiate-a-new-service).
 
 ### Onboarding Service Specific Managers
 
+The SLM checks whether any Service Specific Managers (SSMs) are defined in the service descriptor. If so, it requests the Specific Manager Registry (SMR) to onboard these SSMs through [this](Specific-Management-Registry#onboarding-ssms-and-fsms) API.
+
 ### Instantiating Service Specific Managers
+
+If SSMs where onboarded, they need to be instantiated through [this](Specific-Management-Registry#onboarding-ssms-and-fsms) API. From this point onwards, the SSMs are operational. The SLM classifies the available SSMs as described [here](Service-and-Function-Specific-Managers#classification).
+
+### Contact a Task SSM
+
+If the SSM classification shows that a task SSM was provided, the SLM will request it to update the task list of this running workflow. This means that the task SSM can indicate that any of the following steps should be skipped, executed in a different order or enlarged by additional tasks. These processes and APIs are described in (Service-and-Function-Specific-Managers#task-ssms-and-fsms).
 
 ### Requesting the topology
 
-The SLM will request the topology of the available infrastructure from the Infrastructure Adaptor (IA), the SP component that manages the VIMs, on the `infrastructure.management.compute.list` topic.
+The SLM will request the topology of the available infrastructure from the Infrastructure Adaptor (IA), the SP component that manages the VIMs, on the `infrastructure.management.compute.list` topic. The API for this call is described [here](Usage#to-request-topology-information).
 
 ### Requesting the placement
+
+If no placement SSM is provided by the service, the SLM will contact the MANO placement plugin to calculated the placement. This is done with [this](Placement-Plugin#api) API. If a Placement SSM is provided, the SLM will contact that SSM instead of the in-house plugin to calculate the placement. The API for this is described [here](Service-and-Function-Specific-Managers#placement-ssm).
+
+### Prepare the infrastructure
+
+The SLM contacts the IA to indicate that a new service instantiation is started: [API](Usage#to-announce-a-new-service). This call indicates which VIMs will be used by the service, and which VNF is going on which VIM.
+
+### Deploy the VNFs
+
+For each VNF in the service, the SLM instructs the Function Lifecycle Manager(FLM) to deploy the VNF: [API](Function-Lifecycle-Management#deploy-a-vnf).
+
+### Start the VNFs
+
+For each VNF in the service, the SLM instructs the FLM to start the VNF: [API]((Function-Lifecycle-Management#start-a-vnf). During the VNF start event, an FSM will connect to the VNF and perform any configuration required to start the VNF.
+
+### Chain the VNFs
+
+The SLM instructs the Infrastructure Adaptor to chain the VNFs in the service: [API](Usage#to-chain-vnfs).  
+
+### Store the service record
+
+Based on the so far collected data, the SLM generates a record for the service and stores it in the repositories: [API](Usage#service-and-function-record-rest-api).
+
+### Configure the WAN
+
+The SLM instructs the Infrastructure Adaptor to configure the WAN, so that traffic will start flowing through the VNFs: [API](Usage#to-configure-the-wan).
+
+### Start Monitoring
+If VNFs need to be monitored, which is described in their descirptors, the SLM will instruct the Monitoring Manager to start monitoring them: [API](Usage#monitoring-rest-api). If a Monitoring SSM is provided, the SLM will forward any monitoring messages it receives from the Monitoring Manager to this SSM, and listen for instructions that this SSM is giving the SLM to react to the monitoring data. More in this can be found [here](Service-and-Function-Specific-Managers#monitoringssm).
+
+### Inform the Gatekeeper of the instantiation status
+
+When the instantiation workflow is finished, the SLM will indicate the Gatekeeper what the result of the workflow is, using tis [API](Usage#instantiate-a-new-service).
 
 ## Terminate a running service
 
