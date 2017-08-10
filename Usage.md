@@ -96,14 +96,14 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 To operate correctly, the MANO Framework requires an interface with a VIM abstractor, in the case of SONATA implemented in the Infrastructure Adaptor (son-sp-infrabstract). The MANO Framework sends on the following topics:
 
-`infrastructure.function.deploy`: [To deploy a VNF](Usage#Southbound-API#To-deploy-a-VNF)
-`infrastructure.service.remove`: [To remove a service]
-`infrastructure.management.compute.list`: [To request topology information]
-`infrastructure.service.prepare`: [To announce a new service]
-`infrastructure.service.chain.configure`: [To chain VNFs in a service]
-`infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service]
-`infrastructure.service.wan.configure`: [To configure the WAN for a service]
-`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service]
+`infrastructure.function.deploy`: [To deploy a VNF](Usage#Southbound-API#To-deploy-a-VNF)  
+`infrastructure.service.remove`: [To remove a service](Usage#Southbound-API#To-remove-a-service)  
+`infrastructure.management.compute.list`: [To request topology information](Usage#Southbound-API#To-request-topology-information)  
+`infrastructure.service.prepare`: [To announce a new service](Usage#Southbound-API#To-announce-a-new-service)  
+`infrastructure.service.chain.configure`: [To chain VNFs in a service](Usage#Southbound-API#To-chain-VNFs)  
+`infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service](Usage#Southbound-API#To-unchain-VNFs)  
+`infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#Southbound-API#To-configure-the-WAN)  
+`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#Southbound-API#To-unconfigure-the-WAN)  
 
 ## To deploy a VNF
 
@@ -134,3 +134,188 @@ The payload of the message is a yaml encoded dictionary with the following field
 * `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
 * `vnfr`: a dictionary with configuration information of the deployed VNF
 
+## To remove a service
+
+### Request
+
+To remove a service, the MANO Framework will send a message on the `infrastructure.service.remove` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response, in this case `infrastructure.function.deploy`
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `instance_uuid` : The uuid of the service instance that needs termination
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful termination
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+## To request topology information
+
+### Request
+
+To obtain topology information, the MANO Framework will send a message on the `infrastructure.management.compute.list` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is empty.
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary containing data on the topology of the infrastructure.
+
+## To announce a new service
+
+### Request
+
+To announce a new service, the MANO Framework will send a message on the `infrastructure.service.prepare` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `instance_id` : The uuid of the service instance that needs to be announced
+* `vim_list` : A list of dictionaries. Each dictionary has a `uuid` key with as tring as value to indicates a VIM, and a key `vm_images` that contains a list of new dictionaries. Such a dictionary has a key `image_uuid` that contains a string indicating the uuid of a VM image, and a key `url` that indicates where this image can be found.
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful announcement
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+## To chain VNFs
+
+### Request
+
+To chain VNFs in a service, the MANO Framework will send a message on the `infrastructure.service.chain.configure` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `service_instance_id` : The uuid of the service instance that needs chaining
+* `nsd` : a dictionary with the service descriptor
+* `vnfds` : a list with dictionaries of the VNF descriptors
+* `vnfrs` : a list with dictionaries with VNF records
+* `nap` : a dictionary with the network attachment points. This dictionary has two keys, `ingress` and `egress`. The value of each key is a list of dictionary. Each dictionary has two keys, `location` and `ip`, both strings that indicate a physical location and an IP address.
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful chaining
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+
+## To unchain VNFs
+
+### Request
+
+To unchain VNFs in a service, the MANO Framework will send a message on the `infrastructure.service.chain.deconfigure` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `service_instance_id` : The uuid of the service instance that needs to be unchained
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful deconfiguration
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+
+## To configure the WAN
+
+### Request
+
+To configure the WAN of a service, the MANO Framework will send a message on the `infrastructure.service.wan.configure` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `service_instance_id` : The uuid of the service instance that needs configuration
+* `vim_list` : A list of dictionaries. Each dictionary has two keys, `uuid` and `order`. `uuid` requires a string that indicates a VIM uuid and `order` indicates the position in which this VIM is addressed by traffic in the service, with the first VIM having `order = 0`.
+* `nap` : a dictionary with the network attachment points. This dictionary has two keys, `ingress` and `egress`. The value of each key is a list of dictionary. Each dictionary has two keys, `location` and `ip`, both strings that indicate a physical location and an IP address.
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful configuration
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+## To deconfigure the WAN
+
+### Request
+
+To deconfigure the WAN of a service, the MANO Framework will send a message on the `infrastructure.service.wan.configure` topic. This message requires the following header fields:
+
+* `app_id`: to indicate which MANO plugin is the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response.
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `service_instance_id` : The uuid of the service instance that needs deconfiguration
+
+### Response
+
+The MANO Framework expects a response with the following headers:
+
+* `app_id`: To indicate which component responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `request_status`: 'COMPLETED' in case of a successful deconfiguration
+* `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
