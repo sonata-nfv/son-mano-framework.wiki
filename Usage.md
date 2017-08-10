@@ -96,14 +96,14 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 To operate correctly, the MANO Framework requires an interface with a VIM abstractor, in the case of SONATA implemented in the Infrastructure Adaptor (son-sp-infrabstract). The MANO Framework sends on the following topics:
 
-`infrastructure.function.deploy`: [To deploy a VNF](Usage#Southbound-API#To-deploy-a-VNF)  
-`infrastructure.service.remove`: [To remove a service](Usage#Southbound-API#To-remove-a-service)  
-`infrastructure.management.compute.list`: [To request topology information](Usage#Southbound-API#To-request-topology-information)  
-`infrastructure.service.prepare`: [To announce a new service](Usage#Southbound-API#To-announce-a-new-service)  
-`infrastructure.service.chain.configure`: [To chain VNFs in a service](Usage#Southbound-API#To-chain-VNFs)  
-`infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service](Usage#Southbound-API#To-unchain-VNFs)  
-`infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#Southbound-API#To-configure-the-WAN)  
-`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#Southbound-API#To-unconfigure-the-WAN)  
+`infrastructure.function.deploy`: [To deploy a VNF](Usage#Southbound-API#to-deploy-a-VNF)  
+`infrastructure.service.remove`: [To remove a service](Usage#Southbound-API#to-remove-a-service)  
+`infrastructure.management.compute.list`: [To request topology information](Usage#Southbound-API#to-request-topology-information)  
+`infrastructure.service.prepare`: [To announce a new service](Usage#Southbound-API#to-announce-a-new-service)  
+`infrastructure.service.chain.configure`: [To chain VNFs in a service](Usage#Southbound-API#to-chain-VNFs)  
+`infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service](Usage#Southbound-API#to-unchain-VNFs)  
+`infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#Southbound-API#to-configure-the-WAN)  
+`infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#Southbound-API#to-unconfigure-the-WAN)  
 
 ## To deploy a VNF
 
