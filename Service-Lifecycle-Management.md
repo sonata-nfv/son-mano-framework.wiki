@@ -71,4 +71,39 @@ When the instantiation workflow is finished, the SLM will indicate the Gatekeepe
 
 ## Terminate a running service
 
+The Gatekeeper makes request to terminate a running service by sending a message on the SONATA message broker. This message is being sent on the `serivce.instance.terminate` topic. When the SLM receives a message on this topic, it performs the following tasks. The API for this interaction can be found [here](Usage#terminate-a-running-service).
+
+### Inform the Gatekeeper that the request is received
+
+The SLM first indicates to the Gatekeeper that the request was received: [API](Usage#terminate-a-running-service).
+
+### Stop Monitoring
+
+The SLM informs the Monitoring Manager that it is no longer needed to monitor any of the VNFs that are part of the service that is being terminated, with [this](Usage#monitoring-rest-api) API.
+
+### Deconfigure the WAN
+
+The SLM will instruct the Infrastructure Adaptor to deconfigure the WAN, so that traffic stops flowing through the VNFs, with [this](Usage#to-deconfigure-the-wan) API.
+
+### Unchain the VNFs
+
+The SLM will instruct the Infrastructure Adaptor to unchain the VNFs with [this](Usage#to-unchain-vnfs)  API.
+### Stop the VNFs
+
+### Terminate the service
+
+The SLM will instruct the Infrastructure Adaptor to remove any artifacts of the service with [this](Usage#to-remove-a-service) API.
+
+### Terminate the SSMs and FSMs
+
+The SLM instructs the Specific Manager Registry to terminate any running SSM or FSM related to this service or its VNFs with [this](Specific-Management-Registry#terminatingssmsandfsms) API.
+
+### Update the records
+
+The SLM will contact the repositories with an update for the service and function records, to reflect the newly terminated state, using [this](Usage#service-and-function-record-rest-api) API.
+
+### Inform the Gatekeeper
+
+The SLM will report to the Gatekeeper on the final state of the termination workflow, using [this](Usage#terminate-a-running-service) API.
+
 # Custom workflows
