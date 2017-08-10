@@ -94,7 +94,7 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 # Southbound API
 
-To operate correctly, the MANO Framework requires an interface with a VIM abstractor, in the case of SONATA implemented in the Infrastructure Adaptor (son-sp-infrabstract). The MANO Framework sends on the following topics:
+To operate correctly the MANO Framework requires an interface with a VIM abstractor so it can deploy VNFs and set chains up. In the case of SONATA, this is the [Infrastructure Adaptor](https://github.com/sonata-nfv/son-sp-infrabstract). The MANO Framework expects a response from the Infrastructure Adaptor on the following topics:
 
 `infrastructure.function.deploy`: [To deploy a VNF](Usage#to-deploy-a-vnf)  
 `infrastructure.service.remove`: [To remove a service](Usage#to-remove-a-service)  
@@ -104,6 +104,10 @@ To operate correctly, the MANO Framework requires an interface with a VIM abstra
 `infrastructure.service.chain.deconfigure`: [To unchain VNFs in a service](Usage#to-unchain-vnfs)  
 `infrastructure.service.wan.configure`: [To configure the WAN for a service](Usage#to-configure-the-wan)  
 `infrastructure.service.wan.deconfigure`: [To unconfigure the WAN for a service](Usage#to-deconfigure-the-wan)  
+
+The MANO Framework will try to store and update records for the services and VNFs it deploys. The MANO Framework expects that a [REST API](service-and-function-record-rest-api) is provided to do so.
+
+The MANO Framework will instruct a Monitoring Manager to start monitoring a deployed VNF through a [REST API](monitoring-rest-api).
 
 ## To deploy a VNF
 
@@ -319,3 +323,11 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 * `request_status`: 'COMPLETED' in case of a successful deconfiguration
 * `message`: `None` in case the `status` is 'COMPLETED', otherwise a string
+
+## Service and function record REST API
+
+The MANO Framework tries to store and update service and function records through a REST API. The url for these REST APIs are provided to the Service Lifecycle Manager and Function Lifecycle Manager through the ENV parameters `url_nsr_repository` and `url_vnfr_repository` when they get deployed. When a new service or function is instantiated, the MANO Framework generates a record for it in accordance with [son-schema](https://github.com/sonata-nfv/son-schema). The MANO Framework then `POSTS` this record on the provided url. To update a record, the MANO Framework adapts the record and `PUT` it on the following url `<provided_url>/<record_uuid>`.
+
+## Monitoring REST API
+
+If monitoring instructions are included in the descriptor of a VNF, the MANO Framework will try to instruct a Monitoring Manager to start monitoring the VNF once it is deployed. The MANO Framework does this by generating a message and `POST` it on the url provided to the service Lifecycle Manager during deployment as ENV parameter `url_monitoring_server` 
