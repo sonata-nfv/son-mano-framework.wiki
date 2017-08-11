@@ -126,7 +126,7 @@ The payload of the message is a yaml encoded dictionary that should include the 
 
 * `workflow` : This field is only present of the developer wants the SLM to execute an existing workflow. The only option here at this time is 'termination'.
 * `schedule`: This list is only present of the developer wants the SLM to execute a custom workflow. The ordered list contains the tasks that the SLM should execute.
-* `service`: custom payload for the service.
-* `vnf`: custom payload for the vnfs.
+* `service`: custom payload for the service. The value is a dictionary that should contain the field `configure`. The value for this field is the payload that will be forwarded to a configure SSM.
+* `vnf`: custom payload for the VNFs. The value is a list of dictionaries, one for each VNF. This dictionary has the key `id` to indicate the instance id of the VNF. Other possible keys are `start`, `stop`, `configure` and `scale`. Each of these keys has a dictionary as value. This dictionary has two keys: `trigger` and `payload`. `trigger` should be `True`, `payload` contains the payload that is forwarded to the start, stop, configure or scale FSM of the VNF.
 
 Examples of tasks that can fit in the `schedule` for the custom workflows are `scale_vnfs`, `config_vnfs`, or any other of the tasks referenced on this page.
