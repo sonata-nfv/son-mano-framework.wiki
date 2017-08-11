@@ -58,14 +58,70 @@ The `schedule` key contains a list of tasks that the SLM should execute. This li
 
 ### Task SSMs and FSMs
 
-With a task SSM or FSM, the developer can change the schedule of tasks of existing workflows in the SLM or FLM. For example, it can instruct the SLM to start the VNFs after the chaining of the VNFs is done, instead the default position, before the chaining.
+With a task SSM or FSM, the developer can change the schedule of tasks of existing workflows in the SLM or FLM. For example, it can instruct the SLM to start the VNFs after the chaining of the VNFs is done, instead the default position, before the chaining. The task SSM or FSM are called at the start of a workflow. The payload looks as follows:
+
+*`schedule`: contains the old schedule of tasks that are being performed in the current workflow.
+
+The response of the SSM or FSM has the following payload
+
+*`schedule`: contains the new schedule of tasks that should be performed in the current workflow.
 
 ### Start FSM
 
+A start FSM is called by the FLM when a VNF should be started. This start FSM is responsible to connect to the actual VM that implements the VNF and execute all the actions, e.g. run a command, to start the VNF.
+
+The payload of the request:
+
+*`content`: the payload for the FSM. Default, this is the function record of the VNF, and content is a dictionary with one key, `vnfr`. This content can be customized though, by a configuration SSM.
+
+The start FSM should use the payload to connect to the VNF and instruct it to start.
+
+Payload of the response:
+
+*`status`: 'COMPLETED' of the lifecycle event was successful
+*`error`: `None` if no error occurred, a string if an error occurred.
+
 ### Stop FSM
+
+A stop FSM is called by the FLM when a VNF should be stopped. This stop FSM is responsible to connect to the actual VM that implements the VNF and execute all the actions, e.g. run a command, to stop the VNF.
+
+The payload of the request:
+
+*`content`: the payload for the FSM. Default, this is the function record of the VNF, and content is a dictionary with one key, `vnfr`. This content can be customized though, by a configuration SSM.
+
+The stop FSM should use the payload to connect to the VNF and instruct it to stop.
+
+Payload of the response:
+
+*`status`: 'COMPLETED' of the lifecycle event was successful
+*`error`: `None` if no error occurred, a string if an error occurred.
 
 ### Configure FSM
 
+A configure FSM is called by the FLM when a VNF should be configured. This configure FSM is responsible to connect to the actual VM that implements the VNF and execute all the actions, e.g. run a command, to configure the VNF.
+
+The payload of the request:
+
+*`content`: the payload for the FSM. Default, this is the function record of the VNFs and the record of the service, and content is a dictionary with two keys, `vnfrs` and `nsr`. This content can be customized though, by a configuration SSM.
+
+The configure FSM should use the payload to connect to the VNF and instruct it to configure.
+
+Payload of the response:
+
+*`status`: 'COMPLETED' of the lifecycle event was successful
+*`error`: `None` if no error occurred, a string if an error occurred.
+
 ### Scale FSM
 
+A scale FSM is called by the FLM when a VNF should be started. This scale FSM is responsible to calculate how the VNF can be scaled, by adding or reducing the number of virtual deployment unit instances.
+
+The payload of the request:
+
+*`content`: the payload for the FSM. This payload is defined by the Monitoring SSM, as this is to only instance that can trigger a scaling event for the VNFs.
+
+Payload of the response:
+
+*`status`: 'COMPLETED' of the lifecycle event was successful
+*`error`: `None` if no error occurred, a string if an error occurred.
+*`content`: The content that the FLM should forward to the Infrastructure Adaptor, so it knows how to scale the VNF.
 
