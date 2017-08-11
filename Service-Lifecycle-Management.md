@@ -90,7 +90,10 @@ The SLM will instruct the Infrastructure Adaptor to deconfigure the WAN, so that
 ### Unchain the VNFs
 
 The SLM will instruct the Infrastructure Adaptor to unchain the VNFs with [this](Usage#to-unchain-vnfs)  API.
+
 ### Stop the VNFs
+
+For each VNF in the service, the SLM instructs the FLM to stop the VNF: [API]((Function-Lifecycle-Management#stop-a-vnf). During the VNF stop event, an FSM will connect to the VNF and perform any configuration required to stop the VNF.
 
 ### Terminate the service
 
