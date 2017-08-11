@@ -117,4 +117,16 @@ The tasks that a task SSM can add are:
 * `Configure VNFs`: This task will instruct the Function Lifecycle Manager to trigger a configure FSM for each VNF, if one is available. This task is used to send additional data to the VNFs that is not provided in the `Start VNFs` task. The API for this call to the FLM is described [here](Function-Lifecycle-Management#configure-a-vnf).
 * `Consult with a configure SSM`: This task will consult with a configure SSM that can customize the payload that other tasks receive. For example, if a service developer is not satisfied with the payload that a start FSM is receiving, it can customize this payload trough the use of a configure SSM. The API for this is described [here](Service-and-Function-Specific-Managers#ConfigurationSSM)
 
-TODO: describe custom workflows not triggered by the user, but by a monitoring SSM.
+Next to adapting the tasks in an existing workflow, a developer can also instruct the SLM to execute a custom workflow, created by the developer, when a monitoring event occurs. Such an instruction can only be given by a Monitoring SSM. The SLM is listening on the topic `monitor.ssm.<service_instance_uuid>` for such instructions. Such a  message requires the following header fields:
+
+* `app_id`: to indicate the sender of the message
+* `correlation_id`: a correlation id for the message
+
+The payload of the message is a yaml encoded dictionary that should include the following fields:
+
+* `workflow` : This field is only present of the developer wants the SLM to execute an existing workflow. The only option here at this time is 'termination'.
+* `schedule`: This list is only present of the developer wants the SLM to execute a custom workflow. The ordered list contains the tasks that the SLM should execute.
+* `service`: custom payload for the service.
+* `vnf`: custom payload for the vnfs.
+
+Examples of tasks that can fit in the `schedule` for the custom workflows are `scale_vnfs`, `config_vnfs`, or any other of the tasks referenced on this page.
