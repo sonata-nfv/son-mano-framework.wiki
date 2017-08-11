@@ -1,6 +1,6 @@
 The Function Lifecycle Manager (FLM) is the MANO plugin that manages the lifecycle events of each VNF. The FLM waits for instructions from the Service Lifecycle Manager (SLM) to execute such events. The following workflows are supported by the FLM, and can be triggered by the SLM:
 
-* [(Deploy a VNF](Function-Lifecycle-Management#deploy-a-vnf)
+* [Deploy a VNF](Function-Lifecycle-Management#deploy-a-vnf)
 * [Start a VNF](Function-Lifecycle-Management#start-a-vnf)
 * [Configure a VNF](Function-Lifecycle-Management#configure-a-vnf)
 * [Stop a VNF](Function-Lifecycle-Management#stop-a-vnf)
