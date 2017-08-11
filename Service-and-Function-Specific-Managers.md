@@ -27,11 +27,11 @@ The section below will provide more information for the different type of SSMs a
 
 The placement SSM is used by the SLM to calculate the placement of the service. The placement plugin receives requests with the following keys:
 
-`nsd` : the network service descriptor
-`functions`: a list with the VNF descriptors
-`topology`: a dictionary with the topology of the infrastructure, as received from the Infrastructure Adaptor
-`serv_id`: the service instance id of the service that is being placed
-`nap`: a dictionary with information on the ip and the location of the sources and destinations of the service
+`nsd` : the network service descriptor 
+`functions`: a list with the VNF descriptors 
+`topology`: a dictionary with the topology of the infrastructure, as received from the Infrastructure Adaptor 
+`serv_id`: the service instance id of the service that is being placed 
+`nap`: a dictionary with information on the ip and the location of the sources and destinations of the service 
 
 
 ### Configuration SSM
