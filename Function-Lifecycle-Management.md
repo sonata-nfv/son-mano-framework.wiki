@@ -1,10 +1,10 @@
 The Function Lifecycle Manager (FLM) is the MANO plugin that manages the lifecycle events of each VNF. The FLM waits for instructions from the Service Lifecycle Manager (SLM) to execute such events. The following workflows are supported by the FLM, and can be triggered by the SLM:
 
-* [Deploy a VNF](Function-Lifecycle-Management#deploy-a-vnf)
-* [Start a VNF](Function-Lifecycle-Management#start-a-vnf)
-* [Configure a VNF](Function-Lifecycle-Management#configure-a-vnf)
-* [Stop a VNF](Function-Lifecycle-Management#stop-a-vnf)
-* [Scale a VNF](Function-Lifecycle-Management#scale-a-vnf)
+* [Deploy a VNF](Function-Lifecycle-Management#deploy-a-vnf)  
+* [Start a VNF](Function-Lifecycle-Management#start-a-vnf)  
+* [Configure a VNF](Function-Lifecycle-Management#configure-a-vnf)  
+* [Stop a VNF](Function-Lifecycle-Management#stop-a-vnf)  
+* [Scale a VNF](Function-Lifecycle-Management#scale-a-vnf)  
 
 Starting, stopping, configuring and scaling a VNF is done through an FSM. The API for the FLM - FSM interaction can be found [here](Function-Lifecycle-Management#flm-fsm-api)
 
@@ -12,9 +12,9 @@ Starting, stopping, configuring and scaling a VNF is done through an FSM. The AP
 
 To deploy a VNF, the FLM uses:
 
-* [this](Specific-Management-Registry API with the SMR to instruct it to onboard and deploy the VNFs
-* [this](Usage#to-deploy-a-vnf) API with the Infrastructure Adaptor to instruct it to deploy the VNF
-* [this](Usage#service-and-function-record-rest-api) API to store the function record in the repository
+* [this](Specific-Management-Registry) API with the SMR to instruct it to onboard and deploy the VNFs  
+* [this](Usage#to-deploy-a-vnf) API with the Infrastructure Adaptor to instruct it to deploy the VNF  
+* [this](Usage#service-and-function-record-rest-api) API to store the function record in the repository  
 
 The FLM listens on the `mano.instances.create` topic for instructions to deploy a VNF. This communication has the following characteristics.
 
