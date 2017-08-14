@@ -51,6 +51,6 @@ The following table shows the data model for a plugin record in the plugin manag
 
 ### RESTful Management API
 
-### CLI
+### Management CLI
 
 
