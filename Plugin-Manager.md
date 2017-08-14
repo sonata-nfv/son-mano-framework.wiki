@@ -28,29 +28,29 @@ The package of the plugin manager project contains a central component, called '
 
 The management interface for the platform operator is implemented as a RESTful interface based on the ''Flask'' and ''flask-restful'' library. 
 
-TODO image
+![PM Detail](https://github.com/sonata-nfv/son-mano-framework/wiki/fig/pm_detail.png)
+
+
 ### Data Model
 
 The following table shows the data model for a plugin record in the plugin manager's database.
 
-{| class="wikitable"
-|+ Plugin DB table
-|-
-! Field name !! Field type !! Comments
-|-
-| '''uuid''' || String || unique
-|-
-| '''name'''|| String ||
-|-
-| '''version''' || String ||
-|-
-| '''description'''|| String ||
-|-
-| '''state''' || String ||
-|-
-| '''registered_at''' || DateTime ||
-|-
-| '''last_heartbeat''' || DateTime ||
-|}
+| Field name     | NameField tpye | Comment |
+|----------------|----------------|---------|
+| uuid           | String         | unique  |
+| name           | String         | -       |
+| version        | String         | -       |
+| description    | String         | -       |
+| state          | String         | -       |
+| registered_at  | DateTime       | -       |
+| last_heartbeat | DateTime       | -       |
+
+## APIs
+
+### Broker API
+
+### RESTful Management API
+
+### CLI
 
 
