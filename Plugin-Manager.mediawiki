@@ -1,3 +1,5 @@
+== Overview ==
+
 MANO plugins are the main components of the MANO framework, they are under the control of the platform operator. To keep track of the connected MANO plugins, the ''plugin manager'' component is used, which is an plugin-like component that communicates with other plugins over the broker, offers a management interface, and interacts with the configuration interface of the message broker. The plugin manager does not provide functionalities related to service management or orchestration tasks and is only responsible for managing MANO plugins as such.
 
 [[fig:son-mano-pluginmanager-highlevel]] shows the high-level architecture of the SONATA MANO framework and how the plugin manager integrates into it. It shows that the plugin manager communicates over the message broker using AMQP just like any other plugin. It also shows a REST-based management interface that is used by a simple command line interface (CLI) tool that can be used by the platform operator.
@@ -50,4 +52,3 @@ The following table shows the data model for a plugin record in the plugin manag
 |-
 | '''last_heartbeat''' || DateTime ||
 |}
-
