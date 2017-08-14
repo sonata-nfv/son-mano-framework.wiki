@@ -56,6 +56,9 @@ Request:
 * `content_type`: 'application/json'
 * `reply_to`: response topic
 * `correlation_id`: UUID to match reply to request
+* `name`: plugin name
+* `version`: plugin version
+* `descriptions`: plugin description
 
 Respones:
 
