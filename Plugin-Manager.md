@@ -46,6 +46,38 @@ The following table shows the data model for a plugin record in the plugin manag
 
 ### Broker API
 
+The AMQP API used for plugin management tasks is defined as follows.
+
+#### Topic: `platform.management.plugin.register`
+
+Request:
+
+* `app_id`: plugin name
+* `content_type`: 'application/json'
+* `reply_to`: response topic
+* `correlation_id`: UUID to match reply to request
+
+Respones:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
+* `correlation_id`: UUID to match reply to request
+* `uuid`: UUID that identifies the registered plugin in the system (generated on registration request)
+* `status`: OK|ERROR
+* `error`: error details or None
+
+#### Topic: `platform.management.plugin.deregister`
+
+#### Topic: `platform.management.plugin.status`
+
+#### Topic: `platform.management.plugin.{PID}.heartbeat`
+
+#### Topic: `platform.management.plugin.{PID}.lifecycle.start`
+
+#### Topic: `platform.management.plugin.{PID}.lifecycle.pause`
+
+#### Topic: `platform.management.plugin.{PID}.lifecycle.stop`
+
 ### RESTful Management API
 
 The management interface for the platform operator is implemented as a RESTful interface based on the ''Flask'' and ''flask-restful'' library. 
