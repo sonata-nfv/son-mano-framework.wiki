@@ -4,7 +4,7 @@ MANO plugins are the main components of the MANO framework, they are under the c
 
 [[fig:son-mano-pluginmanager-highlevel]] shows the high-level architecture of the SONATA MANO framework and how the plugin manager integrates into it. It shows that the plugin manager communicates over the message broker using AMQP just like any other plugin. It also shows a REST-based management interface that is used by a simple command line interface (CLI) tool that can be used by the platform operator.
 
-[[File:Son-mano-plugin-manager-highlevel.png|300px|High-level view of the SONATA MANO framework with the plugin manager and several connected MANO plugins#fig:son-mano-pluginmanager-highlevel#0.4]]
+[[File:fig/pm_design.png.png|300px]]
 
 == Features ==
 The plugin manager implements the functionalities described below.
