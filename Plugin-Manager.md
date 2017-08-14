@@ -1,2 +1,0 @@
-foo about plugin manager
-
