@@ -60,7 +60,7 @@ Request:
 * `version`: plugin version
 * `descriptions`: plugin description
 
-Respones:
+Response:
 
 * `app_id`: sonata-plugin-manager
 * `content_type`: 'application/json'
@@ -71,15 +71,67 @@ Respones:
 
 #### Topic: `platform.management.plugin.deregister`
 
+Request:
+
+* `app_id`: plugin name
+* `content_type`: 'application/json'
+* `reply_to`: response topic
+* `correlation_id`: UUID to match reply to request
+* `uuid`: UUID to identify the plugin
+
+Response:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
+* `correlation_id`: UUID to match reply to request
+* `status`: OK|ERROR
+
 #### Topic: `platform.management.plugin.status`
+
+Notification:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
+* `timestamp`: timestamp
+* `plugin_dict`: JSON dict with records of all active plugins
 
 #### Topic: `platform.management.plugin.{PID}.heartbeat`
 
+The `{PID}` field in the topic has to be filled with the UUID assigned to the plugin during registration.
+
+Notification:
+
+* `app_id`: plugin name
+* `content_type`: 'application/json'
+* `uuid`: plugin's UUID
+* `state`: READY | RUNNING | PAUSED | FAILED
+
 #### Topic: `platform.management.plugin.{PID}.lifecycle.start`
+
+The `{PID}` field in the topic has to be filled with the UUID assigned to the plugin during registration.
+
+Notification:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
 
 #### Topic: `platform.management.plugin.{PID}.lifecycle.pause`
 
+The `{PID}` field in the topic has to be filled with the UUID assigned to the plugin during registration.
+
+Notification:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
+
 #### Topic: `platform.management.plugin.{PID}.lifecycle.stop`
+
+The `{PID}` field in the topic has to be filled with the UUID assigned to the plugin during registration.
+
+Notification:
+
+* `app_id`: sonata-plugin-manager
+* `content_type`: 'application/json'
 
 ### RESTful Management API
 
