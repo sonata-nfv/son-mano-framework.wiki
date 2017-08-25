@@ -38,13 +38,13 @@ The followings are the APIs that are exposed by SMR:
 
 FSM topic: specific.manager.registry.fsm.on-board
 
-Request payload (a Yaml encoded dictionary) should include the following fields:
+#### Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'VNFD': the network service description
 
 * 'UUID': the VNF uuid
 
-Response payload (a Yaml encoded dictionary) includes the following fields:
+#### Response payload (a Yaml encoded dictionary) includes the following fields:
 
 * 'status': 'On-boarded'(or 'Failed') 
 
@@ -52,13 +52,13 @@ Response payload (a Yaml encoded dictionary) includes the following fields:
 
 SSM topic: specific.manager.registry.ssm.on-board
 
-Request payload (a Yaml encoded dictionary) should include the following fields:
+#### Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'NSD': the network service description
 
 * 'UUID': the network service uuid
 
-Response payload (a Yaml encoded dictionary) includes the following fields:
+#### Response payload (a Yaml encoded dictionary) includes the following fields:
 
 * 'status': 'On-boarded'(or 'Failed') 
 
