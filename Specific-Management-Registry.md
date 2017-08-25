@@ -76,7 +76,7 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Instantiated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
@@ -90,13 +90,33 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Instantiated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
 ### Registration topic:
 
+The following topic can be used by both SSMs and FSMs to send/receive a registration request/response.
+
 Topic:specific.manager.registry.ssm.registration
+
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* specific_manager_type: either ssm or fsm
+* service_name : the corresponding service name
+* function_name : the corresponding VNF name (should be empty for ssms)
+* specific_manager_name : ssm name
+* specific_manager_id : ssm id
+* update_version : true or false
+* version : version
+* description : short description
+* sf_uuid : UUID of the corresponding service/VNF
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'registered'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
 
 ### Updating topics:
 
@@ -110,7 +130,7 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Updated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
@@ -124,7 +144,7 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Updated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
@@ -140,7 +160,7 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Terminated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
@@ -154,6 +174,6 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 Response payload (a Yaml encoded dictionary) includes the following fields:
 
-* 'status': 'On-boarded'(or 'Failed') 
+* 'status': 'Terminated'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
