@@ -16,7 +16,7 @@ SMR instantiation function is responsible for starting SSM/FSM containers. SLM t
 
 This function updates the running FSM/SSMs. SLM/FLM can trigger this function by sending a request message to SMR containing the NSD/VNFD that includes the URI of the new SSM/FSM image and the UUID of the SSM/FSM that is targeted for updating. Th following is an example of descriptors that can be used for updating an FSM.
 
-'''
+```
 service_specific_managers:
   - id: "sonfsmservice1firewallplacement2"
     description: "Placement FSM"
@@ -26,6 +26,6 @@ service_specific_managers:
         value: "sonfsmservice1firewallplacement1"
       - key: "currentImage"
         value: "hadik3r/sonfsmservice1firewallplacement1"
-'''
+```
 
 ### SSMs and FSMs Termination
