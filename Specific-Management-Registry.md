@@ -2,10 +2,10 @@ Specific Manager Registry (SMR) is a MANO framework plugin that is responsible f
 
 ## Features:
 
-## SSMs and FSMs Onboarding
+### SSMs and FSMs Onboarding
 
-## SSMs and FSMs Instantiation and Registration
+### SSMs and FSMs Instantiation and Registration
 
-## SSMs and FSMs Updating
+### SSMs and FSMs Updating
 
-## SSMs and FSMs Termination
+### SSMs and FSMs Termination
