@@ -42,11 +42,27 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'VNFD': the network service description
 
-* 'UUID': the network function uuid
+* 'UUID': the VNF uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
 
 SSM topic: specific.manager.registry.ssm.on-board
 
+Request payload (a Yaml encoded dictionary) should include the following fields:
 
+* 'NSD': the network service description
+
+* 'UUID': the network service uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
 
 ### Instantiating topics:
 
