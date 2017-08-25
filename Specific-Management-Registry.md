@@ -38,7 +38,15 @@ The followings are the APIs that are exposed by SMR:
 
 FSM topic: specific.manager.registry.fsm.on-board
 
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'VNFD': the network service description
+
+* 'UUID': the network function uuid
+
 SSM topic: specific.manager.registry.ssm.on-board
+
+
 
 ### Instantiating topics:
 
