@@ -33,3 +33,31 @@ This function is responsible for terminating an FSM or SSM. The same as other fu
 
 ## APIs
 The followings are the APIs that are exposed by SMR:
+
+### Onboarding topics:
+
+#### FSM topic: specific.manager.registry.fsm.on-board
+
+#### SSM topic: specific.manager.registry.ssm.on-board
+
+### Instantiating topics:
+
+#### FSM topic: specific.manager.registry.fsm.instantiate
+
+#### SSM topic: specific.manager.registry.ssm.instantiate
+
+### Registration topic:
+
+#### Topic:specific.manager.registry.ssm.registration
+
+### Updating topics:
+
+#### FSM topic: specific.manager.registry.fsm.update
+
+#### SSM topic: specific.manager.registry.ssm.update
+
+### Termination topics:
+
+#### FSM topic: specific.manager.registry.fsm.terminate
+
+#### SSM topic: specific.manager.registry.ssm.terminate
