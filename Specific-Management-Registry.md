@@ -36,23 +36,23 @@ The followings are the APIs that are exposed by SMR:
 
 ### Onboarding topics:
 
-FSM topic: specific.manager.registry.fsm.on-board
+#### FSM topic: specific.manager.registry.fsm.on-board
 
-#### Request payload (a Yaml encoded dictionary) should include the following fields:
+Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'VNFD': the network service description
 
 * 'UUID': the VNF uuid
 
-#### Response payload (a Yaml encoded dictionary) includes the following fields:
+Response payload (a Yaml encoded dictionary) includes the following fields:
 
 * 'status': 'On-boarded'(or 'Failed') 
 
 * 'error': 'None' (or 'some errors')
 
-SSM topic: specific.manager.registry.ssm.on-board
+#### SSM topic: specific.manager.registry.ssm.on-board
 
-#### Request payload (a Yaml encoded dictionary) should include the following fields:
+Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'NSD': the network service description
 
