@@ -9,8 +9,8 @@ Topic: `placement.executive.request`
 
 This is a MANO internal API that can be used by MANO plugins to request placement decision.
 
-Placement response:
+#### Placement response:
 
-#### Topic: `placement.ssm.{Service UUID}`
+Topic: `placement.ssm.{Service UUID}`
 
 This API can be used by placement SSM to send/receive messages from/to MANO plugins. The service UUID field of the topic the UUID of the service that the SSM belongs to. 
