@@ -58,7 +58,7 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 * 'UUID': the network service uuid
 
-#### Response payload (a Yaml encoded dictionary) includes the following fields:
+Response payload (a Yaml encoded dictionary) includes the following fields:
 
 * 'status': 'On-boarded'(or 'Failed') 
 
@@ -66,9 +66,33 @@ Request payload (a Yaml encoded dictionary) should include the following fields:
 
 ### Instantiating topics:
 
-FSM topic: specific.manager.registry.fsm.instantiate
+#### FSM topic: specific.manager.registry.fsm.instantiate
 
-SSM topic: specific.manager.registry.ssm.instantiate
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'VNFD': the network service description
+
+* 'UUID': the VNF uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
+
+#### SSM topic: specific.manager.registry.ssm.instantiate
+
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'NSD': the network service description
+
+* 'UUID': the network service uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
 
 ### Registration topic:
 
@@ -76,12 +100,60 @@ Topic:specific.manager.registry.ssm.registration
 
 ### Updating topics:
 
-FSM topic: specific.manager.registry.fsm.update
+#### FSM topic: specific.manager.registry.fsm.update
 
-SSM topic: specific.manager.registry.ssm.update
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'VNFD': the network service description
+
+* 'UUID': the VNF uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
+
+#### SSM topic: specific.manager.registry.ssm.update
+
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'NSD': the network service description
+
+* 'UUID': the network service uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
 
 ### Termination topics:
 
-FSM topic: specific.manager.registry.fsm.terminate
+#### FSM topic: specific.manager.registry.fsm.terminate
 
-SSM topic: specific.manager.registry.ssm.terminate
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'VNFD': the network service description
+
+* 'UUID': the VNF uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
+
+#### SSM topic: specific.manager.registry.ssm.terminate
+
+Request payload (a Yaml encoded dictionary) should include the following fields:
+
+* 'NSD': the network service description
+
+* 'UUID': the network service uuid
+
+Response payload (a Yaml encoded dictionary) includes the following fields:
+
+* 'status': 'On-boarded'(or 'Failed') 
+
+* 'error': 'None' (or 'some errors')
