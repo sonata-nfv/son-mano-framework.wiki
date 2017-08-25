@@ -29,3 +29,4 @@ service_specific_managers:
 ```
 
 ### SSMs and FSMs Termination
+This function is responsible for terminating an FSM or SSM. The same as other functions, the triggering message for FSMs and SSMs comes from FLM and SLM, respectively.
