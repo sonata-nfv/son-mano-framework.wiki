@@ -8,6 +8,13 @@ The Function Lifecycle Manager (FLM) is the MANO plugin that manages the lifecyc
 
 Starting, stopping, configuring and scaling a VNF is done through an FSM. The API for the FLM - FSM interaction can be found [here](Function-Lifecycle-Management#flm-fsm-api)
 
+When deploying the FLM, the following ENV parameters can be set:
+
+* `url_vnfr_repository`: the link to the database where the function records are stored/retrieved from
+* `url_gk_api`: the link to the gatekeeper API, where descriptors can be retrieved from
+* `url_monitoring_server`: the link to the monitoring server, where monitoring instructions are posted
+* `broker_host`: the link to the RabbitMQ message broker
+
 # Deploy a VNF
 
 To deploy a VNF, the FLM uses:
