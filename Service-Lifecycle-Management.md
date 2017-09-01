@@ -4,6 +4,14 @@ The SLM uses the SONATA message broker to communicate with other MANO plugins an
 
 The workflows described in [User Exposed workflows](Service-Lifecycle-Management#user-exposed-workflows) can be customised by the developer of the service, as described in [Customised workflows](Service-Lifecycle-Management#custom-workflows). This is done through the use of Service and Function Specific Managers. These Managers can even create completely new workflows that the SLM will execute.
 
+When deploying the SLM, the following ENV parameters can be set:
+
+* url_nsr_repository: the link to database where the service records are stored and retrieved from
+* url_vnfr_repository: the link to the database where the function records are stored and retrieved from
+* url_gk_api: the link to the gatekeeper API, where descriptors can be retrieved from
+* url_monitoring_server: the link to the monitoring server, where monitoring instructions can be made to
+* broker_host: the link to the RabbitMQ message broker
+
 # User exposed workflows
 
 Two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service) and [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service)
