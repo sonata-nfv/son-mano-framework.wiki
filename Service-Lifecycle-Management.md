@@ -6,10 +6,10 @@ The workflows described in [User Exposed workflows](Service-Lifecycle-Management
 
 When deploying the SLM, the following ENV parameters can be set:
 
-* url_nsr_repository: the link to database where the service records are stored and retrieved from
-* url_vnfr_repository: the link to the database where the function records are stored and retrieved from
+* url_nsr_repository: the link to database where the service records are stored/retrieved from
+* url_vnfr_repository: the link to the database where the function records are stored/retrieved from
 * url_gk_api: the link to the gatekeeper API, where descriptors can be retrieved from
-* url_monitoring_server: the link to the monitoring server, where monitoring instructions can be made to
+* url_monitoring_server: the link to the monitoring server, where monitoring instructions are posted
 * broker_host: the link to the RabbitMQ message broker
 
 # User exposed workflows
