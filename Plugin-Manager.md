@@ -32,7 +32,7 @@ The package of the plugin manager project contains a central component, called `
 
 The following table shows the data model for a plugin record in the plugin manager's database.
 
-| Field name     | NameField tpye | Comment |
+| Field name     | NameField type | Comment |
 |----------------|----------------|---------|
 | uuid           | String         | unique  |
 | name           | String         | -       |
@@ -139,11 +139,11 @@ The management interface for the platform operator is implemented as a RESTful i
 
 <table>
 <tr>
-<th>Endpoint:</th>
-<th>Method:</th>
-<th>Body:</th>
-<th>Response:</th>
-<th>Description:</th>
+<th>Endpoint</th>
+<th>Method</th>
+<th>Body</th>
+<th>Response</th>
+<th>Description</th>
 </tr>
 
 <tr>
