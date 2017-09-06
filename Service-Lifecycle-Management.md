@@ -1,4 +1,6 @@
-The Service Lifecycle Manager (SLM) is the central MANO Framework plugin. It orchestrates the entire lifecycle of every service that is being deployed with the SONATA Service Platform. As of now, a user of the SONATA Service Platform (SP) can take two actions with regards to services: instantiate a new service and terminate a running service. the SONATA Gatekeeper validates these requests and then forwards them to the SLM.
+The **Service Lifecycle Manager** (**SLM**) is the central MANO Framework plugin. It orchestrates the entire lifecycle of every service that is being deployed with the SONATA Service Platform. As of now, a user of the SONATA Service Platform (SP) can take two possible actions regarding services: instantiate a new service and terminate a running service. The SONATA Gatekeeper validates these requests and then forwards them to the SLM.
+
+*@tsonen: what about updating a service?*
 
 The SLM uses the SONATA message broker to communicate with other MANO plugins and SP compoments. The payloads of all these messages are YAML files.
 
@@ -6,19 +8,21 @@ The workflows described in [User Exposed workflows](Service-Lifecycle-Management
 
 When deploying the SLM, the following ENV parameters can be set:
 
-* `url_nsr_repository`: the link to database where the service records are stored/retrieved from
-* `url_vnfr_repository`: the link to the database where the function records are stored/retrieved from
-* `url_gk_api`: the link to the gatekeeper API, where descriptors can be retrieved from
-* `url_monitoring_server`: the link to the monitoring server, where monitoring instructions are posted
-* `broker_host`: the link to the RabbitMQ message broker
+* `url_nsr_repository`: the link to database where the service records are stored/retrieved from;
+* `url_vnfr_repository`: the link to the database where the function records are stored/retrieved from;
+* `url_gk_api`: the link to the gatekeeper API, where descriptors can be retrieved from;
+* `url_monitoring_server`: the link to the monitoring server, where monitoring instructions are posted;
+* `broker_host`: the link to the RabbitMQ message broker.
+
+*@tsonen: if these ENV variables have default values, they should be stated here, no?*
 
 # User exposed workflows
 
 Two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service) and [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service)
 
-## Instantiate a new service
+## Instantiate a service
 
-The Gatekeeper makes a new service instantiation request by sending a message on the SONATA message broker. This message is being sent on the `serivce.instances.create` topic. When the SLM receives a message on this topic, it performs the following tasks. The API for this interaction can be found [here](Usage#instantiate-a-new-service).
+The Gatekeeper makes a new service instantiation request by sending a message to the SONATA message broker. This message is being sent on the `service.instances.create` topic. When the SLM receives a message on this topic, it performs the following tasks (the API for this interaction can be found [here](Usage#instantiate-a-new-service)).
 
 ### Validate the request
 
@@ -34,7 +38,7 @@ The SLM checks whether any Service Specific Managers (SSMs) are defined in the s
 
 ### Instantiating Service Specific Managers
 
-If SSMs where onboarded, they need to be instantiated through [this](Specific-Management-Registry#onboarding-ssms-and-fsms) API. From this point onwards, the SSMs are operational. The SLM classifies the available SSMs as described [here](Service-and-Function-Specific-Managers#classification).
+If SSMs where on-boarded, they need to be instantiated through [this](Specific-Management-Registry#onboarding-ssms-and-fsms) API. From this point onwards, the SSMs are operational. The SLM classifies the available SSMs as described [here](Service-and-Function-Specific-Managers#classification).
 
 ### Contact a Task SSM
 
