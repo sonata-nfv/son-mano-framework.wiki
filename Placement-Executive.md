@@ -1,4 +1,4 @@
-Placement executive is the entry point of all placement Service Specific Managers (SSMs). It exposes APIs to placement SSMs so that they can send/receive messages to/from other MANO plugins. For each service, placement executive exposes a single API (i.e., provided in a dedicated RabbitMQ virtual host) which can be used by all SSMs belonging to that service. This isolates SSM messages owned by different services and ultimately reduces the security risk of letting SSM insert arbitrary workflow into the MANO framework.
+Placement executive is the entry point of all placement **Service Specific Managers** (**SSMs**). It exposes APIs to placement SSMs so that they can send/receive messages to/from other MANO plugins. For each service, placement executive exposes a single API (i.e., provided in a dedicated RabbitMQ virtual host) which can be used by all SSMs belonging to that service. This isolates SSM messages owned by different services and ultimately reduces the security risk of letting SSM insert arbitrary workflow into the MANO framework.
 
 ### APIs:
 The followings are the APIs exposed by Placement Executive:
