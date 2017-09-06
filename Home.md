@@ -16,3 +16,4 @@ The MANO Framework documentation has been split into the following wiki pages:
 * [Service and Function Specific Managers](Service-and-Function-Specific-Managers)   
 * [Dependencies](Dependencies)  
   
+*@tsonen: maybe this list should be sorted? E.g., [Building and Deploying the MANO Framework](Building-and-deploying-the-MANO-framework) should come before [Usage](Usage)?*
