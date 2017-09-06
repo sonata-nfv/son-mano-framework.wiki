@@ -97,7 +97,7 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 # Southbound API
 
-To operate correctly the MANO Framework requires an interface with a VIM abstractor so it can deploy VNFs and set chains up. In the case of SONATA, this is the [Infrastructure Adaptor](https://github.com/sonata-nfv/son-sp-infrabstract). The MANO Framework expects a response from the Infrastructure Adaptor on the following topics:
+To operate correctly the MANO Framework requires an interface with a VIM abstraction, so it can deploy VNFs and set chains between them up. In the case of SONATA, this is the [Infrastructure Adaptor](https://github.com/sonata-nfv/son-sp-infrabstract). The MANO Framework expects a response from the Infrastructure Adaptor on the following topics:
 
 `infrastructure.function.deploy`: [To deploy a VNF](Usage#to-deploy-a-vnf)  
 `infrastructure.service.remove`: [To remove a service](Usage#to-remove-a-service)  
@@ -287,7 +287,7 @@ The payload of the request is a yaml encoded dictionary that should include the 
 
 * `service_instance_id` : The uuid of the service instance that needs configuration
 * `vim_list` : A list of dictionaries. Each dictionary has two keys, `uuid` and `order`. `uuid` requires a string that indicates a VIM uuid and `order` indicates the position in which this VIM is addressed by traffic in the service, with the first VIM having `order = 0`.
-* `nap` : a dictionary with the network attachment points. This dictionary has two keys, `ingress` and `egress`. The value of each key is a list of dictionary. Each dictionary has two keys, `location` and `ip`, both strings that indicate a physical location and an IP address.
+* `nap` : a dictionary with the network attachment points. This dictionary has two keys, `ingress` and `egress`. The value of each key is a list of dictionaries. Each dictionary has two keys, `location` and `ip`, both strings that indicate a physical location and an IP address.
 
 ### Response
 
@@ -329,7 +329,7 @@ The payload of the message is a yaml encoded dictionary with the following field
 
 ## Service and function record REST API
 
-The MANO Framework tries to store and update service and function records through a REST API. The url for these REST APIs are provided to the Service Lifecycle Manager and Function Lifecycle Manager through the ENV parameters `url_nsr_repository` and `url_vnfr_repository` when they get deployed. When a new service or function is instantiated, the MANO Framework generates a record for it in accordance with [son-schema](https://github.com/sonata-nfv/son-schema). The MANO Framework then `POSTS` this record on the provided url. To update a record, the MANO Framework adapts the record and `PUT` it on the following url `<provided_url>/<record_uuid>`. The MANO Framework `GET` a list of all the records on `<provided_url>` and a specific record on `<provided_url>/<record_uuid>`.
+The MANO Framework tries to store and update service and function records through a REST API. The URLs for these REST APIs are provided to the Service Lifecycle Manager and Function Lifecycle Manager through the ENV parameters `url_nsr_repository` and `url_vnfr_repository` when they get deployed. When a new service or function is instantiated, the MANO Framework generates a record for it in accordance with [son-schema](https://github.com/sonata-nfv/son-schema). The MANO Framework then `POSTS` this record on the provided URL. To update a record, the MANO Framework adapts the record and `PUT` it on the following url `<provided_url>/<record_uuid>`. The MANO Framework `GET` a list of all the records on `<provided_url>` and a specific record on `<provided_url>/<record_uuid>`.
 
 ## Monitoring REST API
 
