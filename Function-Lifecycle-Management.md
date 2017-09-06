@@ -1,4 +1,4 @@
-The Function Lifecycle Manager (FLM) is the MANO plugin that manages the lifecycle events of each VNF. The FLM waits for instructions from the Service Lifecycle Manager (SLM) to execute such events. The following workflows are supported by the FLM, and can be triggered by the SLM:
+The **Function Lifecycle Manager** (**FLM**) is the MANO plugin that manages the lifecycle events of each VNF. The FLM waits for instructions from the Service Lifecycle Manager (SLM) to execute such events. The following workflows are supported by the FLM, and can be triggered by the SLM:
 
 * [Deploy a VNF](Function-Lifecycle-Management#deploy-a-vnf)  
 * [Start a VNF](Function-Lifecycle-Management#start-a-vnf)  
@@ -124,7 +124,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create` *@tsonen: is this topic the right one?*
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -132,6 +132,8 @@ The payload of the request is a yaml encoded dictionary that should include the 
 * `vnf_id`: The instance id of the VNF
 * `data`: A dictionary with payload to be sent to the scale FSM
 * `serv_id`: The service instance id of the service that the VNF belongs to
+
+*@tsonen: how does the FSM know if it's scaling out or in?*
 
 ## Response
 
