@@ -1,12 +1,12 @@
-Specific Manager Registry (SMR) is a MANO framework plugin that is responsible for FSM/SSMs lifecycle management including onboarding, instantiating, registering, updating, and terminating. SMR interacts with other MANO framework plugins through the message broker, e.g., to obtain SSM onboarding request from SLM.
+The **Specific Manager Registry** (**SMR**) is a MANO framework plugin that is responsible for FSM/SSMs lifecycle management including on-boarding, instantiating, registering, updating, and terminating. SMR interacts with other MANO framework plugins through the message broker, e.g., to obtain SSM on-boarding request from SLM.
 
-## Features:
+## Features
 
-The Followings are the futures provided by SMR:
+The features provided by SMR are detailled in the next sub-sections.
  
 ### SSMs and FSMs Onboarding
 
-SSM/FSM Onboarding function downloads SSM/FSM images from the docker registry that stores the SSM/FSM images. It retrieves SSM and FSM image URIs from Network Service Descriptor (NSD) and Virtual Network Function Descriptor (VNFD), respectively. SMR obtains NSDs from Service Lifecycle Management (SLM) and VNFDs from Function Lifecycle Management (FLM) through onboarding message requests.
+The SSM/FSM On-boarding function downloads SSM/FSM images from the docker registry that stores the SSM/FSM images. It retrieves the SSM and FSM image URIs from Network Service Descriptor (NSD) and Virtual Network Function Descriptor (VNFD), respectively. SMR obtains NSDs from the [**Service Lifecycle Management** (**SLM**)](https://github.com/sonata-nfv/son-mano-framework/wiki/Service-Lifecycle-Management) and VNFDs from the [**Function Lifecycle Management** (**FLM**)](https://github.com/sonata-nfv/son-mano-framework/wiki/Function-Lifecycle-Management) through on-boarding message requests.
 
 ### SSMs and FSMs Instantiation and Registration
 
@@ -14,7 +14,7 @@ SMR instantiation function is responsible for starting SSM/FSM containers. SLM t
 
 ### SSMs and FSMs Updating
 
-This function updates the running FSM/SSMs. SLM/FLM can trigger this function by sending a request message to SMR containing the NSD/VNFD that includes the URI of the new SSM/FSM image and the UUID of the SSM/FSM that is targeted for updating. Th following is an example of descriptors that can be used for updating an FSM.
+This function updates the running FSM/SSMs. SLM/FLM can trigger this function by sending a request message to SMR containing the NSD/VNFD that includes the URI of the new SSM/FSM image and the UUID of the SSM/FSM that is targeted for updating. The following is an example of descriptors that can be used for updating an FSM.
 
 ```
 service_specific_managers:
