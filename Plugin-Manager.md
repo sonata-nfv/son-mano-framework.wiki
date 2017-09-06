@@ -24,7 +24,7 @@ The plugin manager must offer an interface to the platform operator to control a
 ## Internal Architecture
 The plugin manager consists of several small components shown in the following figure. It is based on our ''base plugin framework'' described and uses the ''base plugin's'' messaging layer to communicate with the broker. As a result, the plugin manager behave pretty much like a normal MANO plugin but it does not register or deregister to itself.
 
-The package of the plugin manager project contains a central component, called ''SonPluginManager'' that implements the entire plugin management logic. It receives all registration requests from MANO plugins and creates the corresponding records in the ''Model'' component. This ''Model'' component is based on the ''mongoengine'' library and connects to a MongoDB instance in which all plugin records are persistently stored. This allows the plugin manager to be restarted without loosing information about the platform's system state.
+The package of the plugin manager project contains a central component, called `SonPluginManager` that implements the entire plugin management logic. It receives all registration requests from MANO plugins and creates the corresponding records in the `Model` component. This `Model` component is based on the `mongoengine` library and connects to a MongoDB instance in which all plugin records are persistently stored. This allows the plugin manager to be restarted without loosing information about the platform's system state.
 
 ![PM Detail](https://github.com/sonata-nfv/son-mano-framework/wiki/fig/pm_detail.png)
 
@@ -135,7 +135,7 @@ Notification:
 
 ### RESTful Management API
 
-The management interface for the platform operator is implemented as a RESTful interface based on the ''Flask'' and ''flask-restful'' library. 
+The management interface for the platform operator is implemented as a RESTful interface based on the `Flask` and `flask-restful` library. 
 
 <table>
 <tr>
