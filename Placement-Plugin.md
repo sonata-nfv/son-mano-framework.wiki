@@ -1,4 +1,4 @@
-The placement plugin is the MANO component that is called when a service needs to be placed, if that service does not specify a placement SSM. The placement plugin contains the in-house placement algorithm.
+The placement plugin is the MANO component that is called when a service needs to be placed, if that service does not specify a placement SSM. The placement plugin contains the default placement algorithm.
 
 ## API
 
@@ -29,4 +29,4 @@ The response of the placement plugin will have the following headers:
 
 The payload of the message is a yaml encoded dictionary with the following fields:
 
-* `mapping`: either `None`, when a mapping was not possible, or a dictionary. This dictionary has an element for each VNF in the serivce. the id of the VNF instance is the key, the value is again a dictionary. This dictionary has `vim` as key, which has the id of that VIM as value.
+* `mapping`: either `None`, when a mapping was not possible, or a dictionary. This dictionary has an element for each VNF in the service. The id of the VNF instance is the key, the value is again a dictionary. This dictionary has `vim` as key, which has the id of that VIM as value.
