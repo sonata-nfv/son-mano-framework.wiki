@@ -8,6 +8,9 @@ The MANO Framework is reachable on two topics on the Service Platform message br
 
 * `service.instances.create`: [To instantiate a new service](Usage#instantiate-a-new-service)  
 * `service.instance.terminate`: [To terminate a running service](Usage#terminate-a-running-service)  
+*@tsonen: see my previous comments, also `service.instances.update`?*
+
+The Gatekeeper is usually the consumer of this API.
 
 ## Instantiate a new service
 
@@ -26,7 +29,7 @@ The payload of the request is a yaml encoded dictionary that should include the 
 * ...
 * `VNFDx`: the x-th network functon descriptor
 
-Each of these descriptors requires an `uuid` field that serves as a descriptor reference.
+Each of these descriptors requires an `uuid` field that serves as a descriptor reference. 
 
 ### Response
 
