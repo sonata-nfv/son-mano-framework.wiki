@@ -1,6 +1,6 @@
-Service and Function Specific Managers are processes, created by a service or function developer, that customize the lifecycle of that service or function while being used in the SONATA SP. In SONATA, SSMs and FSMs should be implemented in a docker container. The API through which they can communicate with the MANO Framework is described below. SSMs can only communicate with the SLM, FSMs can communicate with both the FLM and the VNF they are attached to.
+**Service** and **Function Specific Managers** are containers, created by a service or function developer, that provide an implementation that customizes the lifecycle of that service or function while being used in the SONATA SP. For the moment, in SONATA, SSMs and FSMs should be implemented in a docker container. The API through which they can communicate with the MANO Framework is described below. SSMs can only communicate with the SLM, FSMs can communicate with both the FLM and the VNF they are attached to.
 
-When a service or a function with an associated SSMs or FSMs is being deployed, the Specific Manager Registry will on-board and instantiate these specific managers. More on this process can be found [here](Specific-Management-Registry).
+When a service or a function with associated SSMs or FSMs is being deployed, the Specific Manager Registry on-boards and instantiate these specific managers. More on this process can be found [here](Specific-Management-Registry).
 
 A service or function developer should declare the SSMs and FSMs in the descriptor of the service or VNF. In the service descriptor, a key `service_specific_managers` is required, for the VNF descriptors 'funcion_speficic_managers`. An example of SSM declaration is shown below.
 
@@ -39,7 +39,7 @@ The SSM responds with a message with the following keys:
 
 ### Monitoring SSM
 
-The Monitoring SSM will receive all the monitoring data, and can use this to instruct the SLM to start a new workflow to change the configuration of the service that is being monitored. To be able to do this, the Monitorin SSM needs additional data of the service. Therefor, when the service is being deployed, the SLM will inform the Monitoring SSM of this information. The request will contain the following data:
+The Monitoring SSM will receive all the monitoring data, and can use this to instruct the SLM to start a new workflow to change the configuration of the service that is being monitored. To be able to do this, the Monitoring SSM needs additional data of the service. Therefor, when the service is being deployed, the SLM will inform the Monitoring SSM of this information. The request will contain the following data:
 
 *`nsd`: the descriptor of the service
 *`nsr`: the record of the service instance
