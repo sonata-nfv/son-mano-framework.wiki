@@ -85,7 +85,7 @@ When the instantiation workflow is finished, the SLM will indicate the Gatekeepe
 
 ## Terminate a running service
 
-The Gatekeeper makes request to terminate a running service by sending a message on the SONATA message broker. This message is being sent on the `serivce.instance.terminate` topic. When the SLM receives a message on this topic, it performs the following tasks. The API for this interaction can be found [here](Usage#terminate-a-running-service).
+The Gatekeeper makes request to terminate a running service by sending a message on the SONATA message broker. This message is being sent on the `service.instance.terminate` topic. When the SLM receives a message on this topic, it performs the following tasks (the API for this interaction can be found [here](Usage#terminate-a-running-service)).
 
 ### Inform the Gatekeeper that the request is received
 
@@ -127,7 +127,7 @@ The SLM will report to the Gatekeeper on the final state of the termination work
 
 The developer of a service can customize its lifecycle through SSMs. By adding a [task SSM](Service-and-Function-Specific-Managers), the tasks that are being executed by the SLM to satisfy a workflow can be adapted. Tasks can be removed, changed or added, as described [here](Service-Lifecycle-Management#contact-a-task-ssm). 
 
-The tasks that a task SSM can add are:
+Tasks that a task SSM can add are:
 
 * `Configure VNFs`: This task will instruct the Function Lifecycle Manager to trigger a configure FSM for each VNF, if one is available. This task is used to send additional data to the VNFs that is not provided in the `Start VNFs` task. The API for this call to the FLM is described [here](Function-Lifecycle-Management#configure-a-vnf).
 * `Consult with a configure SSM`: This task will consult with a configure SSM that can customize the payload that other tasks receive. For example, if a service developer is not satisfied with the payload that a start FSM is receiving, it can customize this payload trough the use of a configure SSM. The API for this is described [here](Service-and-Function-Specific-Managers#ConfigurationSSM)
