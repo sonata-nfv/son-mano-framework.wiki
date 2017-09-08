@@ -1,12 +1,3 @@
-*@tsonen: this was already on the Usage page... is this repetition intentional? Is it worthy to do it?*
-As of now, the MANO Framework consists of these plugins:
-* **Plugin Manager**: every MANO plugin registers to this service, the PM provides a CLI to control and monitor active plugins
-* **Service Lifecycle Manager**: main orchestration component, manages the lifecycle of the serivces
-* **Function Lifecycle Manager**: manages the lifecycle of the individual vnfs, based on instructions from the SLM
-* **Placement Executive Plugin**: manages the communication between placement SSMs and the core of the MANO framework
-* **Specific Manager Registry**: manages the lifecycle of the Service and Function Specific Managers
-* **Placement Plugin**: provides the in-house placement algorithm for services
-
 The MANO Framework is implemented as a network of micro-services, where each plugin is a separate micro-service, implemented in a docker container. The following commands show how to create the docker container for each plugin: 
 
 * `docker build -t sonatanfv/pluginmanager -f son-mano-pluginmanager/Dockerfile .`
@@ -28,7 +19,5 @@ To deploy the MANO Framework, one must first create a docker network and a messa
 * `docker run -d --name placementplugin --net=sonata --network-alias=placementplugin -e broker_host=amqp://guest:guest@broker:5672/%2F sonatanfv/placementplugin`
 * `docker run -d --name placementexecutive --net=sonata --network-alias=placementexecutive -e broker_host=amqp://guest:guest@broker:5672/%2F sonatanfv/placementexecutive`
 * `docker run -d --name specificmanagerregistry --net=sonata --network-alias=specificmanagerregistry -e network_id=sonata -e broker_host=amqp://guest:guest@broker:5672/%2F -e broker_man_host=http://broker:15672 -e sm_broker_host=amqp://specific-management:sonata@broker:5672 -v '/var/run/docker.sock:/var/run/docker.sock' sonatanfv/specificmanagerregistry`
-
-*@tsonen: most (if not all) this information is repeated from the `README.md`; shouldn't it be simply referenced from there, instead?*
 
 Detailed information on the used ENV parameters can be found on the specific page of each plugin.
