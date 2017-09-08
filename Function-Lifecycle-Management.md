@@ -23,7 +23,7 @@ To deploy a VNF, the FLM uses:
 * [this](Usage#to-deploy-a-vnf) API with the Infrastructure Adaptor to instruct it to deploy the VNF  
 * [this](Usage#service-and-function-record-rest-api) API to store the function record in the repository  
 
-The FLM listens on the `mano.instances.create` topic for instructions to deploy a VNF. This communication has the following characteristics.
+The FLM listens on the `mano.function.deploy` topic for instructions to deploy a VNF. This communication has the following characteristics.
 
 ## Request
 
@@ -31,7 +31,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.function.deploy`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -62,7 +62,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.function.start`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -93,7 +93,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.function.stop`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -124,7 +124,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create` *@tsonen: is this topic the right one?*
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.function.scale`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -132,8 +132,6 @@ The payload of the request is a yaml encoded dictionary that should include the 
 * `vnf_id`: The instance id of the VNF
 * `data`: A dictionary with payload to be sent to the scale FSM
 * `serv_id`: The service instance id of the service that the VNF belongs to
-
-*@tsonen: how does the FSM know if it's scaling out or in?*
 
 ## Response
 
@@ -157,7 +155,7 @@ This message requires the following header fields:
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.function.configure`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
@@ -190,7 +188,7 @@ This request is sent on the topic `generic.fsm.<VNF_instance_uuid>` and requires
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `generic.fsm.<VNF_instance_uuid>`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
