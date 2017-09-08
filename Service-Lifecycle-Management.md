@@ -1,7 +1,5 @@
 The **Service Lifecycle Manager** (**SLM**) is the central MANO Framework plugin. It orchestrates the entire lifecycle of every service that is being deployed with the SONATA Service Platform. As of now, a user of the SONATA Service Platform (SP) can take two possible actions regarding services: instantiate a new service and terminate a running service. The SONATA Gatekeeper validates these requests and then forwards them to the SLM.
 
-*@tsonen: what about updating a service?*
-
 The SLM uses the SONATA message broker to communicate with other MANO plugins and SP compoments. The payloads of all these messages are YAML files.
 
 The workflows described in [User Exposed workflows](Service-Lifecycle-Management#user-exposed-workflows) can be customised by the developer of the service, as described in [Customised workflows](Service-Lifecycle-Management#custom-workflows). This is done through the use of Service and Function Specific Managers. These Managers can even create completely new workflows that the SLM will execute.
@@ -14,7 +12,13 @@ When deploying the SLM, the following ENV parameters can be set:
 * `url_monitoring_server`: the link to the monitoring server, where monitoring instructions are posted;
 * `broker_host`: the link to the RabbitMQ message broker.
 
-*@tsonen: if these ENV variables have default values, they should be stated here, no?*
+Default values for these ENV variables are
+
+* `url_nsr_repository`: `http://son-catalogue-repos:4011/records/nsr/`;
+* `url_vnfr_repository`: `http://son-catalogue-repos:4011/records/vnfr/`;
+* `url_gk_api`: `http://son-gtkapi:5000/api/v2/`;
+* `url_monitoring_server`: `http://son-monitor-manager:8000/api/v1/`;
+* `broker_host`: `amqp://guest:guest@broker:5672/%2F`;
 
 # User exposed workflows
 
