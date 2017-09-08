@@ -8,7 +8,6 @@ The MANO Framework is reachable on two topics on the Service Platform message br
 
 * `service.instances.create`: [To instantiate a new service](Usage#instantiate-a-new-service)  
 * `service.instance.terminate`: [To terminate a running service](Usage#terminate-a-running-service)  
-*@tsonen: see my previous comments, also `service.instances.update`?*
 
 The Gatekeeper is usually the consumer of this API.
 
