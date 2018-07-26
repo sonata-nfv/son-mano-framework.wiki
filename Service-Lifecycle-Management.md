@@ -121,9 +121,9 @@ The SLM will contact the repositories with an update for the service and functio
 
 The SLM will report to the Gatekeeper on the final state of the termination workflow, using [this](Usage#terminate-a-running-service) API.
 
-## Scale the service
+## Scale a running service
 
-To request a scaling of a running service, use the `service.instance.scale` topic. Requests should be formated as described [here](Usage#scale-a-running-service)).
+To request a scaling event for a running service, use the `service.instance.scale` topic. Requests should be formatted as described [here](Usage#scale-a-running-service)).
 
 # Custom workflows
 
