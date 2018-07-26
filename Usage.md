@@ -94,6 +94,51 @@ The payload of the message is a yaml encoded dictionary with the following field
 * `error`: `None` in case of no error, a string when there was an error
 * `timestamp`: the time when the response was sent
 
+## Scale a running service
+
+### Request
+
+To scale a running service, send a message on the `service.instance.scale` topic. This message requires the following header fields:
+
+* `app_id`: to indicate the sender of the message
+* `correlation_id`: a correlation id for the message
+* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.scale`
+
+The payload of the request is a yaml encoded dictionary that should include the following fields:
+
+* `scaling_type` : what type of scaling you want. Currently, only `addvnf` and `removevnf` are supported
+* `service_instance_id`: The id of the service that requires scaling
+* `vnfd_id`:  The id of the VNFD of the VNF that needs to be scaled (only for `addvnf` scaling_type)
+* `vnf_id`: The id of the VNF that needs to be scaled down (only for `removevnf` scaling_type)
+* constraints`: 
+  * `vim_id`: The id of the VIM that the new VNF should be deployed on (optional for `addvnf` scaling_type)
+
+### Response
+
+The MANO Framework will send two responses to this message on the same topic. A first response directly after receiving the request, to indicate that it was received, and whether the workflow was started. This message will have the following headers:
+
+* `app_id`: To indicate which MANO Framework plugin (the SLM) responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* `status`: either `SCALING` or `ERROR`, to indicate whether the workflow was started or rejected
+* `error`: `None` in case of no error, a string when there was an error
+
+If the `status` in this message was `SCALING`, the MANO Framework will send an additional message at the end of the workflow. This message will have the following headers:
+
+* `app_id`: To indicate which MANO Framework plugin (the SLM) responded
+* `correlation_id`: The same correlation id as in the request
+
+The payload of the message is a yaml encoded dictionary with the following fields:
+
+* workflow: `addvnf` | `removevnf`
+* status: `READY` | `ERROR`
+* error: null | string to indicate possible error
+* duration: Duration of the scaling workflow
+* nsr: The NSR
+* vnfrs: List of VNFRs
+
 # Southbound API
 
 To operate correctly the MANO Framework requires an interface with a VIM abstraction, so it can deploy VNFs and set chains between them up. In the case of SONATA, this is the [Infrastructure Adaptor](https://github.com/sonata-nfv/son-sp-infrabstract). The MANO Framework expects a response from the Infrastructure Adaptor on the following topics:
