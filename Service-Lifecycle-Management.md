@@ -121,6 +121,10 @@ The SLM will contact the repositories with an update for the service and functio
 
 The SLM will report to the Gatekeeper on the final state of the termination workflow, using [this](Usage#terminate-a-running-service) API.
 
+## Scale the service
+
+To request a scaling of a running service, use the `service.instance.scale` topic. Requests should be formated as described [here](Usage#scale-a-running-service)).
+
 # Custom workflows
 
 The developer of a service can customize its lifecycle through SSMs. By adding a [task SSM](Service-and-Function-Specific-Managers), the tasks that are being executed by the SLM to satisfy a workflow can be adapted. Tasks can be removed, changed or added, as described [here](Service-Lifecycle-Management#contact-a-task-ssm). 
@@ -143,7 +147,3 @@ The payload of the message is a yaml encoded dictionary that should include the 
 * `vnf`: custom payload for the VNFs. The value is a list of dictionaries, one for each VNF. This dictionary has the key `id` to indicate the instance id of the VNF. Other possible keys are `start`, `stop`, `configure` and `scale`. Each of these keys has a dictionary as value. This dictionary has two keys: `trigger` and `payload`. `trigger` should be `True`, `payload` contains the payload that is forwarded to the start, stop, configure or scale FSM of the VNF.
 
 Examples of tasks that can fit in the `schedule` for the custom workflows are `scale_vnfs`, `config_vnfs`, or any other of the tasks referenced on this page.
-
-### Scale the service
-
-To request a scaling of a running service, use the `service.instance.scale` topic. Requests should be formated as described [here](Usage#scale-a-running-service)).
