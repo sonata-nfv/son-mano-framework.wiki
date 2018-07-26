@@ -1,4 +1,4 @@
-The **Service Lifecycle Manager** (**SLM**) is the central MANO Framework plugin. It orchestrates the entire lifecycle of every service that is being deployed with the SONATA Service Platform. As of now, a user of the SONATA Service Platform (SP) can take two possible actions regarding services: instantiate a new service and terminate a running service. The SONATA Gatekeeper validates these requests and then forwards them to the SLM.
+The **Service Lifecycle Manager** (**SLM**) is the central MANO Framework plugin. It orchestrates the entire lifecycle of every service that is being deployed with the SONATA Service Platform. As of now, a user of the SONATA Service Platform (SP) can take three possible actions regarding services: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service), [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service) and [Scale a service](Service-Lifecycle-Management#scale-a-running-service).
 
 The SLM uses the SONATA message broker to communicate with other MANO plugins and SP compoments. The payloads of all these messages are YAML files.
 
@@ -6,23 +6,17 @@ The workflows described in [User Exposed workflows](Service-Lifecycle-Management
 
 When deploying the SLM, the following ENV parameters can be set:
 
-* `url_nsr_repository`: the link to database where the service records are stored/retrieved from;
-* `url_vnfr_repository`: the link to the database where the function records are stored/retrieved from;
-* `url_gk_api`: the link to the gatekeeper API, where descriptors can be retrieved from;
-* `url_monitoring_server`: the link to the monitoring server, where monitoring instructions are posted;
-* `broker_host`: the link to the RabbitMQ message broker.
-
-Default values for these ENV variables are
-
-* `url_nsr_repository`: `http://son-catalogue-repos:4011/records/nsr/`;
-* `url_vnfr_repository`: `http://son-catalogue-repos:4011/records/vnfr/`;
-* `url_gk_api`: `http://son-gtkapi:5000/api/v2/`;
-* `url_monitoring_server`: `http://son-monitor-manager:8000/api/v1/`;
-* `broker_host`: `amqp://guest:guest@broker:5672/%2F`;
+* broker_host: url to the rabbitmq broker
+* broker_exchange: name of the broker exchange
+* cat_path: url to the catalogue
+* nsd_collection: path to NSD
+* vnfd_collection: path to VNFD
+* repo_path: url to repository
+* nsr_collection: path to NSR
+* vnfr_collection: path to VNFR
+* monitoring_path: url to Monitoring Manager
 
 # User exposed workflows
-
-Two SLM workflows can be triggered by a SONATA SP user, trough the BSS and the Gatekeeper: [Instantiate a service](Service-Lifecycle-Management#instantiate-a-new-service) and [Terminate a service](Service-Lifecycle-Management#terminate-a-running-service)
 
 ## Instantiate a service
 
@@ -149,3 +143,7 @@ The payload of the message is a yaml encoded dictionary that should include the 
 * `vnf`: custom payload for the VNFs. The value is a list of dictionaries, one for each VNF. This dictionary has the key `id` to indicate the instance id of the VNF. Other possible keys are `start`, `stop`, `configure` and `scale`. Each of these keys has a dictionary as value. This dictionary has two keys: `trigger` and `payload`. `trigger` should be `True`, `payload` contains the payload that is forwarded to the start, stop, configure or scale FSM of the VNF.
 
 Examples of tasks that can fit in the `schedule` for the custom workflows are `scale_vnfs`, `config_vnfs`, or any other of the tasks referenced on this page.
+
+### Scale the service
+
+To request a scaling of a running service, use the `service.instance.scale` topic. Requests should be formated as described [here](Usage#scale-a-running-service)).
