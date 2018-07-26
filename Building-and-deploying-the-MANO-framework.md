@@ -18,6 +18,6 @@ To deploy the MANO Framework, one must first create a docker network and a messa
 7. `docker run -d --name functionlifecyclemanagement --net=sonata --network-alias=functionlifecyclemanagement sonatanfv/functionlifecyclemanagement`
 8. `docker run -d --name placementplugin --net=sonata --network-alias=placementplugin sonatanfv/placementplugin`
 9. `docker run -d --name placementexecutive --net=sonata --network-alias=placementexecutive sonatanfv/placementexecutive`
-10.`docker run -d --name specificmanagerregistry --net=sonata --network-alias=specificmanagerregistry -v '/var/run/docker.sock:/var/run/docker.sock' sonatanfv/specificmanagerregistry`
+10. `docker run -d --name specificmanagerregistry --net=sonata --network-alias=specificmanagerregistry -v '/var/run/docker.sock:/var/run/docker.sock' sonatanfv/specificmanagerregistry`
 
 Please check specific dockerfiles of each micro-service whether the default ENV variables are correct for your setup.
