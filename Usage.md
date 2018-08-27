@@ -111,8 +111,18 @@ The payload of the request is a yaml encoded dictionary that should include the 
 * `service_instance_id`: The id of the service that requires scaling
 * `vnfd_id`:  The id of the VNFD of the VNF that needs to be scaled (only for `addvnf` scaling_type)
 * `vnf_id`: The id of the VNF that needs to be scaled down (only for `removevnf` scaling_type)
-* constraints`: 
+* `constraints` (optional): A dictionary with the following keys
   * `vim_id`: The id of the VIM that the new VNF should be deployed on (optional for `addvnf` scaling_type)
+
+Example:
+```
+---
+scaling_type: 'addvnf'
+service_instance_id: 33b4d018-d19c-46b0-9aad-c1e0cb54c4d5
+vnfd_id: 9c4d18c2-a31c-43b6-bda5-f9976a88ab2d
+constraints:
+  vim_id: 1111-22222222-33333333-4444
+```
 
 ### Response
 
