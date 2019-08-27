@@ -1,4 +1,6 @@
-The placement plugin is the MANO component that is called when a service needs to be placed, if that service does not specify a placement SSM. The placement plugin contains the default placement algorithm.
+The placement plugin is the MANO component that is called when a service needs to be placed, if that service does not specify a placement SSM. The placement plugin contains the default placement algorithm. The placement plugin requires the following ENV
+
+* `broker_host`: amqp://guest:guest@son-broker:5672/%2F
 
 ## API
 
@@ -10,13 +12,13 @@ To request a placement, The SLM sends a request to the placement plugin. This me
 
 * `app_id`: to indicate the sender of the message
 * `correlation_id`: a correlation id for the message
-* `reply_to`: the topic on which the sender expects a response, in this case `service.instances.create`
+* `reply_to`: the topic on which the sender expects a response, in this case `mano.service.place`
 
 The payload of the request is a yaml encoded dictionary that should include the following fields:
 
 * `nsd` : the network service descriptor
 * `functions`: a list with the VNF descriptors
-* `topology`: a dictionary with the topology of the infrastructure, as received from the Infrastructure Adaptor
+* `topology`: a dictionary with the topology of the infrastructure
 * `serv_id`: the service instance id of the service that is being placed
 * `nap`: a dictionary with information on the ip and the location of the sources and destinations of the service
 
