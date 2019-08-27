@@ -1,17 +1,19 @@
-This is the repository of SONATA's, powered by 5GTANGO, MANO Framework.
+[![Build Status](https://jenkins.sonata-nfv.eu/buildStatus/icon?job=son-mano-framework-pipeline/master)](https://jenkins.sonata-nfv.eu/job/son-mano-framework-pipeline/job/master/)
+[![Join the chat at https://gitter.im/sonata-nfv/5gtango-sp](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/sonata-nfv/5gtango-sp)
+ 
+<p align="center"><img src="https://github.com/sonata-nfv/tng-api-gtw/wiki/images/sonata-5gtango-logo-500px.png" /></p>
 
-The MANO framework is the core of the service platform. It consists of a set of loosely coupled components (micro-services) that use a message broker to communicate, thus building a highly flexible orchestration system. These components are called **MANO plugins** and can easily be replaced to customize the orchestration functionalities of the platform.
+Welcome to son-mano-framework wiki!
 
-# Documentation
-The MANO Framework documentation has been split into the following wiki pages:
-* [Introduction](Introduction)  
-* [Building and Deploying the MANO Framework](Building-and-deploying-the-MANO-framework)  
-* [Dependencies](Dependencies)  
-* [Usage](Usage)  
-* [Plugin Management](Plugin-Manager)  
+The MANO Framework is at the core of [**SONATA's (powered by 5GTANGO)**](https://5gtango.eu/) service platform. It manages and orchestrates the available compute and networking resources to satisfy the requests it receives. Please start by reading the [README](https://github.com/sonata-nfv/son-mano-framework/blob/master/README.md). Additional information can be found through the following wiki pages:
+
+* [Instantiating a service]()
+* [Scaling a service]()
+* [Migrating a service]()
+* [Terminating a service]()
 * [Service Lifecycle Management](Service-Lifecycle-Management)  
 * [Function Lifecycle Management](Function-Lifecycle-Management)  
 * [Specific Management Registry](Specific-Management-Registry)  
-* [Placement Plugin](Placement-Plugin)   
-* [Placement Executive](Placement-Executive)  
-* [Service and Function Specific Managers](Service-and-Function-Specific-Managers)   
+* [Placement Plugin](Placement-Plugin)
+* [Service and Function Specific Managers](Service-and-Function-Specific-Managers)  
+* [Creating VIM and WIM wrappers]() 
