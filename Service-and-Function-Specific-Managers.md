@@ -95,6 +95,12 @@ An example of a request can be found [here](https://github.com/sonata-nfv/tng-sd
 
 The response should look like
 
+```
+status: 'COMPLETED' | 'ERROR'
+error: null | <error message>
+content: <the resulting state, any format>
+```
+
 ## FSM events
 
 ### start
