@@ -115,6 +115,12 @@ An example of a request can be found [here](https://github.com/sonata-nfv/tng-sd
 
 The response should look like
 
+```
+status: 'COMPLETED' | 'ERROR'
+error: null | <error message>
+envs: <a list of key value pairs, in case the VNF is container based, to be injected as env variables>
+```
+
 ### stop
 
 The FSM stop event is triggered right before a VNF is destroyed. This event should be used to perform any final action on the VNF (e.g. extract some state).
@@ -126,6 +132,12 @@ An example of a request can be found [here](https://github.com/sonata-nfv/tng-sd
 #### response
 
 The response should look like
+
+```
+status: 'COMPLETED' | 'ERROR'
+error: null | <error message>
+```
+
 
 ### configure
 
@@ -139,6 +151,12 @@ The request can have various formats. The configuration SSM that triggered this 
 
 The response should look like
 
+```
+status: 'COMPLETED' | 'ERROR'
+error: null | <error message>
+envs: <a list of key value pairs, in case the VNF is container based, to be injected as env variables>
+```
+
 ### state
 
 The FSM state event is triggered when a state related action is needed with regard to a VNF. Two such actions are possible: `inject` and `extract`. This action is specified in the request payload with the `action` key. In a state extract event, the state should be extracted from the VNF and sent back to the MANO Framework. IN a state inect event, the state received through the request should be injected in the VNF.
@@ -150,3 +168,9 @@ An example of a request can be found [here](https://github.com/sonata-nfv/tng-sd
 #### response
 
 The response should look like
+
+```
+status: 'COMPLETED' | 'ERROR'
+error: null | <error message>
+persist: <optional, should contain the state in case of an extract action.>
+```
