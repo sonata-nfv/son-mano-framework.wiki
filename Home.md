@@ -7,8 +7,8 @@ Welcome to son-mano-framework wiki!
 
 The MANO Framework is at the core of [**SONATA's (powered by 5GTANGO)**](https://5gtango.eu/) service platform. It manages and orchestrates the available compute and networking resources to satisfy the requests it receives. Please start by reading the [README](https://github.com/sonata-nfv/son-mano-framework/blob/master/README.md). Additional information can be found through the following wiki pages:
 
-* [Instantiating a service](Intantiate-A-Service)
-* [Scaling a service](Scale-A-Service)
+* [Instantiating a service](Instantiate-A-Service)
+* [Scaling a service](Scaling-A-Service)
 * [Migrating a service](Migrate-A-Service)
 * [Terminating a service](Terminate-A-Service)
 * [Service Lifecycle Management](Service-Lifecycle-Management)  
