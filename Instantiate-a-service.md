@@ -1,3 +1,7 @@
+When the MANO Framework is used as part of the 5GTANGO Service Platform, please use the [Gatekeeper]() component to make serivce instantiation requests. When using the MANO Framework in its standalone setup, it might be useful to use the [sonmano]() library to interact with it.
+
+To communicate directly with the MANO Framework, one needs to connect to the RabbitMQ message bus.
+
 To instantiate a service, a message should be posted on the `service.instances.create` topic. The message header should contain the following properties:
 
 * `app_id`: A string to indicate the sender of the message
