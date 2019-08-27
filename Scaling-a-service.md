@@ -42,12 +42,12 @@ If the `status` in this message was `SCALING`, the MANO Framework will send an a
 
 The payload of the message is a yaml encoded dictionary with the following fields:
 
-* workflow: `addvnf`
-* status: `READY` | `ERROR`
-* error: null | string to indicate possible error
-* duration: Duration of the scaling workflow
-* nsr: The NSR
-* vnfrs: List of VNFRs
+* `workflow`: `addvnf`
+* `status`: `READY` | `ERROR`
+* `error`: null | string to indicate possible error
+* `duration`: Duration of the scaling workflow
+* `nsr`: The NSR
+* `vnfrs`: List of VNFRs
 
 # Scale in
 
@@ -92,9 +92,9 @@ If the `status` in this message was `SCALING`, the MANO Framework will send an a
 
 The payload of the message is a yaml encoded dictionary with the following fields:
 
-* workflow: `removevnf`
-* status: `READY` | `ERROR`
-* error: null | string to indicate possible error
-* duration: Duration of the scaling workflow
-* nsr: The NSR
-* vnfrs: List of VNFRs
+* `workflow: `removevnf`
+* `status`: `READY` | `ERROR`
+* `error`: null | string to indicate possible error
+* `duration`: Duration of the scaling workflow
+* `nsr`: The NSR
+* `vnfrs`: List of VNFRs
