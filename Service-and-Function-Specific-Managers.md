@@ -83,6 +83,13 @@ An example of a request can be found [here](https://github.com/sonata-nfv/tng-sd
 
 The response should look like
 
+```
+vnf:
+- configure:
+    payload: <optional payload for the VNF FSM configure event. If not provided, default payload will be injected>
+    trigger: <bool, should the VNF FSM configure event be triggered or not>
+  id: <VNF uuid>
+```
 ### state
 
 The SSM state event is used during the migration workflow. If state is being extracted from the VNF that is destroyed, and afterwards injected in the new VNF, this SSM state event will have to opportunity to manipulate the state in between, when it belongs to the MANO. This can be used to change the format, enrich, etc.
