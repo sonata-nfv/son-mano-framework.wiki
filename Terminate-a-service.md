@@ -1,4 +1,4 @@
-When the MANO Framework is used as part of the 5GTANGO Service Platform, please use the [Gatekeeper]() component to make service termination requests. When using the MANO Framework in its standalone setup, it might be useful to use the [sonmano]() library to interact with it.
+When the MANO Framework is used as part of the 5GTANGO Service Platform, please use the [Gatekeeper]() component to make service termination requests. When using the MANO Framework in its standalone setup, it might be useful to use the [sonmano](https://sonmano.readthedocs.io/en/latest/index.html) library to interact with it.
 
 To communicate directly with the MANO Framework, one needs to connect to the RabbitMQ message bus.
 
